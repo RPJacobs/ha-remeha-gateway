@@ -18,7 +18,13 @@ Use an ESP32-WROOM-32 with Tasmota, Berry, filesystem support and MQTT. The refe
 
 ### Solder the ESP32 cable
 
-![ESP32 UART wiring with isolated adapter](docs/uart.svg)
+**A · Calenta 40L reference build (PCU-03 P5).** The boiler’s DDR service port supplies the ESP32 directly through the cable to **VIN**. The supply return goes to GND. USB stays disconnected during operation. Disconnect the service cable before flashing over USB.
+
+Check the exact board’s VIN range, port voltage, polarity, available current including Wi-Fi peaks, signal levels and isolation before using this arrangement. The modular connector type and contact numbering are unverified. Do not assume an RJ11 pinout or infer compatibility from the Smart Service Tool. If specifications are unavailable, use option B.
+
+![Calenta VIN supply and isolated USB alternative](docs/uart.svg)
+
+**B · Isolated UART adapter with USB power.** The soldering steps below apply to this alternative. Keep the port supply disconnected.
 
 The diagram shows the **3.3 V logic side of an isolated DDR adapter**. It is a signal diagram. Connector orientation, wire colours and the voltage on a modular service plug cannot be determined from the plug shape. Do not connect a bare boiler port, RS-232 or 5 V logic directly to ESP32 GPIOs.
 
@@ -32,7 +38,7 @@ The diagram shows the **3.3 V logic side of an isolated DDR adapter**. It is a s
 1. Disconnect USB, adapter and cable at both ends. Use a multimeter in continuity mode on the loose cable. Label both ends of each core. Check that the adapter provides 3.3 V UART logic and that GPIO16 and GPIO17 are free on your board.
 2. Slide heat shrink over each lead. Strip about 3 mm, twist and lightly tin the strands. Use a fine tip, flux and a ventilated workspace.
 3. Locate the silkscreen labels with USB facing you. Solder GND first, then adapter TX to RX2 and adapter RX to TX2. Heat the pad and lead together, apply a little solder and hold still while it cools. Keep unused conductors individually insulated.
-4. Check each joint for continuity and adjacent pads for bridges before applying power. Secure the cable jacket for strain relief. Use USB as the only ESP32 supply. Leave VIN and 3V3 disconnected in this circuit. Never bridge the isolation barrier.
+4. Check each joint for continuity and adjacent pads for bridges before applying power. Secure the cable jacket for strain relief. In option B, use USB as the only ESP32 supply. Leave VIN and 3V3 disconnected in this circuit. Never bridge the isolation barrier.
 5. The [Berry source](tasmota/autoexec.be) selects GPIO16 for RX and GPIO17 for TX at 9600 8N1. Confirm the detected model and fresh readings before enabling controls.
 
 [Espressif · ESP32](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html) · [GPIO](https://docs.espressif.com/projects/esp-faq/en/latest/hardware-related/hardware-design.html) · [Berry UART](https://tasmota.github.io/docs/Berry/)
@@ -52,6 +58,12 @@ The diagram shows the **3.3 V logic side of an isolated DDR adapter**. It is a s
 4. Monitoring works without a pairing file. To allow user settings from HA, copy just the displayed public key as one plain-text line into `remeha.pub` in the ESP32 filesystem root. Restart the ESP32 and enable user controls in HA. Save the public key during setup if you plan to pair later. Never share private keys.
 
 ## 3. Add the dashboard
+
+`custom:remeha-gateway-ketel` builds the boiler and parameter views from the selected gateway. The analysis view appears when supported. The template includes no floor plan or home-specific entity IDs. Live readings and any linked household gas meter come from your Home Assistant instance.
+
+![Sight glass and analysis card shown together with simulated readings](docs/dashboard.png)
+
+*Sight glass and analysis card shown together with simulated readings.*
 
 Select **Settings → Dashboards → Add dashboard** and choose the Remeha Gateway boiler dashboard. Refresh your browser after updates. For manual dashboard setup use:
 

@@ -18,7 +18,13 @@ Verwende einen ESP32-WROOM-32 mit Tasmota, Berry, Dateisystem und MQTT. Die Refe
 
 ### Kabel am ESP32 anlöten
 
+**A · Referenzaufbau Calenta 40L (PCU-03 P5).** Der DDR-Serviceanschluss versorgt den ESP32 über das Kabel direkt an **VIN**. Die Rückleitung liegt an GND. USB bleibt im Betrieb getrennt. Vor dem Flashen über USB das Servicekabel abziehen.
+
+Vorher den VIN-Bereich der Platine, Spannung, Polarität, Stromreserve für WLAN-Spitzen, Signalpegel und galvanische Trennung prüfen. Steckertyp und Kontaktbelegung sind unbestätigt. Keine RJ11-Belegung voraussetzen. Das Smart Service Tool belegt keine ausreichende Stromreserve für einen ESP32. Bei fehlenden Angaben Variante B verwenden.
+
 ![Anschlussplan für ESP32 und isolierten Adapter](docs/uart.svg)
+
+**B · Isolierter UART-Adapter mit USB-Versorgung.** Die folgenden Lötschritte gelten für diese Variante. Die Stromversorgung vom Heizgerät bleibt getrennt.
 
 Der Plan zeigt die **3,3-V-Logikseite eines galvanisch getrennten DDR-Adapters**. Die Steckerform gibt keine Auskunft über Pinbelegung, Aderfarben oder Spannung. Kesselanschluss, RS-232 und 5-V-Logik niemals direkt mit ESP32-GPIOs verbinden.
 
@@ -40,7 +46,7 @@ Der Plan zeigt die **3,3-V-Logikseite eines galvanisch getrennten DDR-Adapters**
 ### Gateway laden
 
 1. Konfiguration sichern und andere serielle Clients stoppen. MQTT-Broker und Tasmota-Zugriff absichern. Für die lokale Bedienung gibt es keine separate PIN.
-2. Tasmota und Home Assistant mit demselben MQTT-Broker verbinden. Ein eindeutiges **Topic** wie `heizung_keller` festlegen. Buchstaben, Ziffern, Unterstriche und Bindestriche sind möglich.
+2. Tasmota und Home Assistant mit demselben MQTT-Broker verbinden. Ein eindeutiges **Topic** wie `heizung_1` festlegen. Buchstaben, Ziffern, Unterstriche und Bindestriche sind möglich.
 3. **Remeha.tapp** oben herunterladen und unverändert über **Tools → Manage File System** ins Hauptverzeichnis hochladen. ESP32 neu starten. Die Datei ist eine Berry-App, kein Firmware-Image.
 4. Im Tasmota-Hauptmenü Modell, Firmware und Messwerte prüfen. Für unbekannte Profile bleibt der Schreibzugriff gesperrt.
 
@@ -52,6 +58,12 @@ Der Plan zeigt die **3,3-V-Logikseite eines galvanisch getrennten DDR-Adapters**
 4. Zum Lesen ist kein Schlüssel erforderlich. Für die Bedienung über HA den angezeigten öffentlichen Schlüssel als einzelne Textzeile in `remeha.pub` im Hauptverzeichnis des ESP32 speichern. ESP32 neu starten und Benutzersteuerung aktivieren. Den öffentlichen Schlüssel bei der Einrichtung für eine spätere Kopplung aufbewahren.
 
 ## Dashboard und Analyse
+
+`custom:remeha-gateway-ketel` erstellt die Kessel- und Parameteransicht für das gewählte Gateway. Bei unterstützten Geräten kommt die Analyse hinzu. Die Vorlage enthält weder einen Hausgrundriss noch persönliche Entitäts-IDs. Messwerte und optionale Gaszählerdaten stammen aus der eigenen Home-Assistant-Instanz.
+
+![Schauglas und Analysekarte zusammen mit simulierten Messwerten](docs/dashboard.png)
+
+*Schauglas und Analysekarte zusammen mit simulierten Messwerten.*
 
 Unter **Einstellungen → Dashboards → Dashboard hinzufügen** das Dashboard **Heizkessel · Remeha Gateway** wählen. Browser neu laden. Manuelle Konfiguration:
 

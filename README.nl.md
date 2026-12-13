@@ -18,7 +18,13 @@ Gebruik een ESP32-WROOM-32 met Tasmota, Berry, bestandssysteem en MQTT. De refer
 
 ### Kabel aan de ESP32 solderen
 
-![Aansluitschema ESP32 en geïsoleerde adapter](docs/uart.svg)
+**A · Referentieopstelling Calenta 40L (PCU-03 P5).** De DDR-servicepoort van de ketel voedt de ESP32 rechtstreeks via de kabel op **VIN**. De retour van de voeding loopt via GND. USB blijft tijdens gebruik los. Koppel de servicekabel los voordat je via USB flasht.
+
+Controleer vooraf het VIN-bereik van je print, de poortspanning, polariteit, beschikbare stroom inclusief wifi-pieken, signaalniveaus en galvanische scheiding. Het exacte type modulaire stekker en de contactnummering zijn onbevestigd. Neem geen RJ11-pinbezetting aan. Dat de Smart Service Tool op de poort werkt, zegt niets over de belastbaarheid voor jouw ESP32. Gebruik bij ontbrekende specificaties optie B.
+
+![VIN-voeding en geïsoleerd alternatief met USB](docs/uart.svg)
+
+**B · Geïsoleerde UART-adapter met USB-voeding.** De soldeerstappen hieronder gelden voor deze variant. Laat de voeding uit de ketel losgekoppeld.
 
 Het schema toont de **3,3V-logica aan de ESP-zijde van een galvanisch gescheiden DDR-adapter**. De stekkervorm vertelt je niets over de contactvolgorde, draadkleuren of spanning. Sluit een kale ketelpoort, RS-232 of 5V-logica nooit rechtstreeks aan op een ESP32-GPIO.
 
@@ -40,7 +46,7 @@ Het schema toont de **3,3V-logica aan de ESP-zijde van een galvanisch gescheiden
 ### Gateway laden
 
 1. Maak een back-up. Stop andere seriële clients. Beveilig de MQTT-broker en de toegang tot Tasmota. De lokale bediening heeft geen afzonderlijke pincode.
-2. Verbind Tasmota met dezelfde MQTT-broker als Home Assistant. Kies een uniek **Topic**, bijvoorbeeld `ketel_kelder`. Gebruik letters, cijfers, een liggend streepje of een koppelteken.
+2. Verbind Tasmota met dezelfde MQTT-broker als Home Assistant. Kies een uniek **Topic**, bijvoorbeeld `ketel_1`. Gebruik letters, cijfers, een liggend streepje of een koppelteken.
 3. Download **Remeha.tapp** hierboven. Upload het bestand zonder uitpakken of hernoemen naar de hoofdmap via **Tools → Manage File System**. Herstart de ESP32. Dit is een Berry-app, geen firmwarebestand.
 4. Open het Tasmota-hoofdmenu. Controleer toesteltype, firmware en metingen. Bij een onbekend profiel blijft schrijven uit.
 
@@ -52,6 +58,12 @@ Het schema toont de **3,3V-logica aan de ESP-zijde van een galvanisch gescheiden
 4. Voor uitlezen is geen sleutel nodig. Voor bediening vanuit HA bewaar je alleen de getoonde publieke sleutel als één tekstregel in `remeha.pub` in de hoofdmap van de ESP32. Herstart de ESP32 en schakel gebruikersbediening in. Bewaar de publieke sleutel bij het instellen als je later wilt koppelen.
 
 ## Dashboard en analyse
+
+`custom:remeha-gateway-ketel` bouwt de tabbladen Ketel en Parameters op met de entiteiten van de gekozen gateway. Als de ketel analyse ondersteunt, verschijnt ook Analyse. Het sjabloon bevat geen woningplattegrond of persoonlijke entiteits-ID’s. Je eigen Home Assistant levert de meetwaarden en eventueel het verbruik van de gekoppelde gasmeter.
+
+![Kijkglas en analysekaart samen in beeld met fictieve meetwaarden](docs/dashboard.png)
+
+*Kijkglas en analysekaart samen in beeld met fictieve meetwaarden.*
 
 Kies **Instellingen → Dashboards → Dashboard toevoegen** en selecteer **Ketel · Remeha Gateway**. Ververs de browser. Voor handmatige configuratie:
 

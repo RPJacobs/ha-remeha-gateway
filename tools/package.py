@@ -32,7 +32,7 @@ def build():
     text=(APP/'autoexec.be').read_text()
     assert 'Remeha.tapp#' in text and 'remeha.pub' in text and not re.search(r'[a-fA-F0-9]{100}',text)
     archive('Remeha.tapp',app,zipfile.ZIP_STORED)
-    archive('Remeha-Gateway.zip',[(p,'custom_components/remeha_gateway/'+n) for p,n in ha]+[(OUT/'Remeha.tapp','Remeha.tapp'),(APP/'autoexec.be','tasmota/autoexec.be')]+[(p,p.name) for p in ROOT.glob('README*.md')]+[(p,'docs/'+p.name) for p in (ROOT/'docs').glob('*') if p.suffix in ('.md','.svg')],zipfile.ZIP_DEFLATED)
+    archive('Remeha-Gateway.zip',[(p,'custom_components/remeha_gateway/'+n) for p,n in ha]+[(OUT/'Remeha.tapp','Remeha.tapp'),(APP/'autoexec.be','tasmota/autoexec.be')]+[(p,p.name) for p in ROOT.glob('README*.md')]+[(p,'docs/'+p.name) for p in (ROOT/'docs').glob('*') if p.suffix in ('.md','.svg','.png')],zipfile.ZIP_DEFLATED)
     lines=[hashlib.sha256((OUT/n).read_bytes()).hexdigest()+'  '+n for n in ('remeha_gateway.zip','Remeha.tapp','Remeha-Gateway.zip')]
     (OUT/'SHA256SUMS.txt').write_text('\n'.join(lines)+'\n')
     print(manifest['name'],manifest['version'],len(ha),'files')

@@ -1,9 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="480" viewBox="0 0 1040 480" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="710" viewBox="0 0 1040 710" role="img" aria-labelledby="title desc">
 <title id="title">Remeha Gateway · ESP32-WROOM-32 · UART</title>
 <desc id="desc">Isolated adapter, ESP side only. TX to GPIO16, RX to GPIO17, local ground to ground. ESP32 powered by USB only. No connection to VIN.</desc>
-<rect width="1040" height="480" rx="22" fill="#101d2a"/>
+<rect width="1040" height="710" rx="22" fill="#101d2a"/>
 <g font-family="DejaVu Sans,Arial,sans-serif" fill="#f3f8fc">
-<text x="40" y="52" font-size="26" font-weight="700">ESP32-WROOM-32</text>
+<text x="40" y="46" font-size="23" font-weight="700">A   Calenta 40L · PCU-03 P5</text>
+<text x="995" y="46" text-anchor="end" font-size="19" fill="#ffce88">USB disconnected</text>
+<g font-size="20"><rect x="40" y="68" width="300" height="96" rx="14" fill="#123642"/><rect x="700" y="68" width="300" height="96" rx="14" fill="#172f44"/>
+<text x="60" y="104">ESP32 · VIN</text><text x="60" y="145">GND</text><text x="720" y="104">DDR · Supply</text><text x="720" y="145">Supply return</text>
+<path stroke="#ffce88" stroke-width="4" d="M700 97H340l15 -8m-15 8 15 8"/><path stroke="#95f0cd" stroke-width="4" d="M340 138H700"/>
+<text x="520" y="199" text-anchor="middle" fill="#bfd7e2" font-size="17">Power only · Verify ratings and pinout for your hardware · Use A or B, never both</text></g>
+<path d="M40 222H1000" stroke="#487688"/>
+<g transform="translate(0 230)"><text x="40" y="52" font-size="23" font-weight="700">B   USB + isolated adapter</text>
 <text x="998" y="52" text-anchor="end" font-size="21" fill="#c2d7e5">3.3 V UART  ·  9600 8N1</text>
 <rect x="40" y="89" width="300" height="302" rx="16" stroke="#487688" stroke-width="2" fill="#123642"/>
 <rect x="700" y="89" width="300" height="302" rx="16" stroke="#487688" stroke-width="2" fill="#172f44"/>
@@ -34,4 +41,4 @@
 <text x="190" y="446" font-size="19" text-anchor="middle">USB · 5 V</text>
 <text x="520" y="446" fill="#ffce88" font-size="19" text-anchor="middle">VIN / 3V3 · NC</text>
 <text x="850" y="446" fill="#bfd7e2" font-size="19" text-anchor="middle">ESP32 ↔ UART</text>
-</g></svg>
+</g></g></svg>
