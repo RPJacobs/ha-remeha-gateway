@@ -13,35 +13,30 @@ Local monitoring and user controls for Remeha boilers over MQTT. The ESP32 reads
 **Start with compatibility.** The reference system is a Calenta 40L with PCU-03 P5. [25 DDR profiles](docs/profiles.md) are mapped. Other types were tested with simulated data only. This is an independent community project. It does not support Avanta, MCBA or every Remeha bus.
 
 ## 1. Prepare the ESP32
-
-Use an ESP32-WROOM-32 with Tasmota, Berry, filesystem support and MQTT. The reference build uses Tasmota 16.0.0.8.
+Other ESP32 boards can work if their Tasmota build supports Berry, MQTT, the filesystem, the required cryptography and a free UART. The example uses an ESP32-WROOM-32 with Tasmota 16.0.0.8. Check pin availability and supply requirements. ESP8266 cannot run this Berry app. [Tasmota Berry](https://tasmota.github.io/docs/Berry-Introduction/)
 
 ### Solder the ESP32 cable
 
-**A · Calenta 40L reference build (PCU-03 P5).** The boiler’s DDR service port supplies the ESP32 directly through the cable to **VIN**. The supply return goes to GND. USB stays disconnected during operation. Disconnect the service cable before flashing over USB.
+**One cable supplies power and carries data.** In this Calenta 40L (PCU-03 P5) build, all four wires run directly from the service plug to the ESP32. The boiler powers VIN and GND. RX2 and TX2 carry UART data at 9600 8N1. There is no separate adapter or USB supply in this build.
 
-Check the exact board’s VIN range, port voltage, polarity, available current including Wi-Fi peaks, signal levels and isolation before using this arrangement. The modular connector type and contact numbering are unverified. Do not assume an RJ11 pinout or infer compatibility from the Smart Service Tool. If specifications are unavailable, use option B.
+![Calenta 40L ↔ ESP32](docs/uart.svg)
 
-![Calenta VIN supply and isolated USB alternative](docs/uart.svg)
+The [Calenta 40L manual, §6.5.7, p. 45](https://documentation.remeha.nl/wp-content/uploads/sites/68/2025/12/Installatie-en-servicehandleiding-Calenta-40L-NL-V10.pdf#page=45) calls this a telephone connector for the Recom interface. It gives no RJ11 designation, electrical ratings or contact numbering. **Latch facing you, cable down**, read left to right. A–D are photo positions only.
 
-**B · Isolated UART adapter with USB power.** The soldering steps below apply to this alternative. Keep the port supply disconnected.
+| Plug | ESP32 |
+|:---:|:---:|
+| <img src="docs/plug.webp" alt="Calenta · latch" width="280"> | <img src="docs/board.jpg" alt="ESP32 · VIN, RX2, TX2, GND" width="280"> |
 
-The diagram shows the **3.3 V logic side of an isolated DDR adapter**. It is a signal diagram. Connector orientation, wire colours and the voltage on a modular service plug cannot be determined from the plug shape. Do not connect a bare boiler port, RS-232 or 5 V logic directly to ESP32 GPIOs.
+| Position | Wire | ESP32 | Function |
+|---|---|---|---|
+| A | Yellow | VIN | Supply from boiler |
+| B | Red | RX2 · GPIO16 | Boiler TX → ESP RX |
+| C | Black | TX2 · GPIO17 | ESP TX → boiler RX |
+| D | Green | GND | Ground |
 
-| Adapter, ESP side | ESP32 pad | Direction |
-|---|---|---|
-| TX / OUT | RX2 · GPIO16 | Into ESP32 |
-| RX / IN | TX2 · GPIO17 | From ESP32 |
-| GND (logic side) | GND | Common reference on the ESP side |
-| Additional wire | Leave insulated | USB supplies the ESP32 |
-
-1. Disconnect USB, adapter and cable at both ends. Use a multimeter in continuity mode on the loose cable. Label both ends of each core. Check that the adapter provides 3.3 V UART logic and that GPIO16 and GPIO17 are free on your board.
-2. Slide heat shrink over each lead. Strip about 3 mm, twist and lightly tin the strands. Use a fine tip, flux and a ventilated workspace.
-3. Locate the silkscreen labels with USB facing you. Solder GND first, then adapter TX to RX2 and adapter RX to TX2. Heat the pad and lead together, apply a little solder and hold still while it cools. Keep unused conductors individually insulated.
-4. Check each joint for continuity and adjacent pads for bridges before applying power. Secure the cable jacket for strain relief. In option B, use USB as the only ESP32 supply. Leave VIN and 3V3 disconnected in this circuit. Never bridge the isolation barrier.
-5. The [Berry source](tasmota/autoexec.be) selects GPIO16 for RX and GPIO17 for TX at 9600 8N1. Confirm the detected model and fresh readings before enabling controls.
-
-[Espressif · ESP32](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html) · [GPIO](https://docs.espressif.com/projects/esp-faq/en/latest/hardware-related/hardware-design.html) · [Berry UART](https://tasmota.github.io/docs/Berry/)
+1. Verify the port pinout, polarity, voltage, peak current capacity, isolation and 3.3 V UART compatibility for your exact hardware before connecting. If unknown, leave it disconnected. Do not rely on wire colours alone.
+2. With both ends unplugged, continuity-test each wire. Label, strip and tin the ends. Solder to the labelled pads shown above, check for bridges, insulate and secure the cable jacket.
+3. Disconnect the boiler cable before connecting USB for flashing. Never combine both supplies. Check the detected model and live readings before enabling controls.
 
 ### Load the gateway
 

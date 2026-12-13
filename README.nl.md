@@ -13,35 +13,30 @@ Lees je Remeha-ketel lokaal uit en bedien de gebruikersinstellingen via MQTT. De
 **Controleer de compatibiliteit.** De referentieketel is een Calenta 40L met PCU-03 P5. Er zijn [25 DDR-profielen](docs/profiles.md). De andere typen zijn alleen met simulaties getest. Dit onafhankelijke project ondersteunt geen Avanta of MCBA.
 
 ## ESP32 installeren
-
-Gebruik een ESP32-WROOM-32 met Tasmota, Berry, bestandssysteem en MQTT. De referentieversie is Tasmota 16.0.0.8.
+Ook andere ESP32-borden zijn bruikbaar met een Tasmota-build met Berry, MQTT, bestandssysteem, de vereiste cryptografie en een vrije UART. Het voorbeeld gebruikt een ESP32-WROOM-32 met Tasmota 16.0.0.8. Controleer de beschikbare pinnen en voeding. Deze Berry-app werkt niet op de ESP8266. [Tasmota Berry](https://tasmota.github.io/docs/Berry-Introduction/)
 
 ### Kabel aan de ESP32 solderen
 
-**A · Referentieopstelling Calenta 40L (PCU-03 P5).** De DDR-servicepoort van de ketel voedt de ESP32 rechtstreeks via de kabel op **VIN**. De retour van de voeding loopt via GND. USB blijft tijdens gebruik los. Koppel de servicekabel los voordat je via USB flasht.
+**Eén kabel voor voeding en data.** Bij deze Calenta 40L (PCU-03 P5) lopen alle vier de aders rechtstreeks van de servicestekker naar de ESP32. De ketel voedt de ESP32 via VIN en GND. RX2 en TX2 verzorgen de seriële verbinding op 9600 8N1. Deze opstelling werkt zonder tussenadapter of USB-voeding.
 
-Controleer vooraf het VIN-bereik van je print, de poortspanning, polariteit, beschikbare stroom inclusief wifi-pieken, signaalniveaus en galvanische scheiding. Het exacte type modulaire stekker en de contactnummering zijn onbevestigd. Neem geen RJ11-pinbezetting aan. Dat de Smart Service Tool op de poort werkt, zegt niets over de belastbaarheid voor jouw ESP32. Gebruik bij ontbrekende specificaties optie B.
+![Calenta 40L ↔ ESP32](docs/uart.svg)
 
-![VIN-voeding en geïsoleerd alternatief met USB](docs/uart.svg)
+De [Calenta 40L-handleiding, §6.5.7, p. 45](https://documentation.remeha.nl/wp-content/uploads/sites/68/2025/12/Installatie-en-servicehandleiding-Calenta-40L-NL-V10.pdf#page=45) noemt dit de telefoonconnector voor de Recom-interface. Remeha vermeldt daar geen RJ11-aanduiding, elektrische specificaties of pinnummering. Houd het **borglipje naar je toe en de kabel omlaag**. Lees van links naar rechts. A–D zijn posities op de foto.
 
-**B · Geïsoleerde UART-adapter met USB-voeding.** De soldeerstappen hieronder gelden voor deze variant. Laat de voeding uit de ketel losgekoppeld.
+| Stekker | ESP32 |
+|:---:|:---:|
+| <img src="docs/plug.webp" alt="Calenta · borglip" width="280"> | <img src="docs/board.jpg" alt="ESP32 · VIN, RX2, TX2, GND" width="280"> |
 
-Het schema toont de **3,3V-logica aan de ESP-zijde van een galvanisch gescheiden DDR-adapter**. De stekkervorm vertelt je niets over de contactvolgorde, draadkleuren of spanning. Sluit een kale ketelpoort, RS-232 of 5V-logica nooit rechtstreeks aan op een ESP32-GPIO.
+| Positie | Ader | ESP32 | Functie |
+|---|---|---|---|
+| A | Geel | VIN | Voeding uit ketel |
+| B | Rood | RX2 · GPIO16 | Ketel TX → ESP RX |
+| C | Zwart | TX2 · GPIO17 | ESP TX → ketel RX |
+| D | Groen | GND | Massa |
 
-| Adapter aan ESP-zijde | Soldeerpunt ESP32 | Richting |
-|---|---|---|
-| TX / OUT | RX2 · GPIO16 | Naar de ESP32 |
-| RX / IN | TX2 · GPIO17 | Vanaf de ESP32 |
-| GND aan de logicazijde | GND | Gemeenschappelijke massa aan de ESP-zijde |
-| Extra ader | Afzonderlijk isoleren | De ESP32 krijgt voeding via USB |
-
-1. Koppel USB, adapter en beide kabeluiteinden los. Meet elke ader van de losse kabel door met de continuïteitsstand van een multimeter. Label beide uiteinden. Controleer of de adapter 3,3V-UART levert en GPIO16 en GPIO17 op jouw print beschikbaar zijn.
-2. Schuif krimpkous over elke ader. Strip ongeveer 3 mm, draai de draadjes samen en vertin ze licht. Gebruik een fijne soldeerpunt, flux en goede ventilatie.
-3. Houd de print met USB naar je toe en lees de opdruk naast de soldeerpads. Soldeer eerst GND, daarna TX van de adapter aan RX2 en RX van de adapter aan TX2. Verwarm pad en ader tegelijk, voeg een beetje tin toe en houd de draad stil tot het tin is gestold.
-4. Controleer elke verbinding en meet of aangrenzende pads vrij zijn van tinbruggen. Isoleer ongebruikte aders en zet de kabelmantel vast als trekontlasting. Gebruik in dit schema uitsluitend USB als voeding. Laat VIN en 3V3 vrij. Overbrug de galvanische scheiding niet.
-5. De [Berry-code](tasmota/autoexec.be) gebruikt GPIO16 voor RX en GPIO17 voor TX op 9600 8N1. Controleer na het opstarten het toesteltype en de actuele metingen voordat je bediening inschakelt.
-
-[Espressif · ESP32](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html) · [GPIO](https://docs.espressif.com/projects/esp-faq/en/latest/hardware-related/hardware-design.html) · [Berry UART](https://tasmota.github.io/docs/Berry/)
+1. Controleer voor jouw print en ketel de pinbezetting, polariteit, spanning, piekstroom, isolatie en 3,3V-UART-compatibiliteit. Laat de kabel los als die gegevens ontbreken. Kleuren kunnen per kabel verschillen.
+2. Koppel beide uiteinden los. Meet iedere ader door, label, strip en vertin de uiteinden. Soldeer op de aangegeven pads, controleer op tinbruggen, isoleer de aansluitingen en zorg voor trekontlasting.
+3. Maak de ketelkabel los voordat je USB aansluit om te flashen. Combineer beide voedingen nooit. Controleer na het opstarten het toesteltype en de meetwaarden voordat je bediening inschakelt.
 
 ### Gateway laden
 

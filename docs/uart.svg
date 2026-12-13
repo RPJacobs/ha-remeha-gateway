@@ -1,44 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="710" viewBox="0 0 1040 710" role="img" aria-labelledby="title desc">
-<title id="title">Remeha Gateway · ESP32-WROOM-32 · UART</title>
-<desc id="desc">Isolated adapter, ESP side only. TX to GPIO16, RX to GPIO17, local ground to ground. ESP32 powered by USB only. No connection to VIN.</desc>
-<rect width="1040" height="710" rx="22" fill="#101d2a"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="542" viewBox="0 0 1040 542" role="img" aria-labelledby="t d">
+<title id="t">Calenta 40L · direct four-wire connection to ESP32</title>
+<desc id="d">Plug viewed with latch facing you and cable down. Yellow VIN, red GPIO16, black GPIO17, green GND. A to D are photo positions only.</desc>
+<rect width="1040" height="542" rx="22" fill="#101c29"/>
 <g font-family="DejaVu Sans,Arial,sans-serif" fill="#f3f8fc">
-<text x="40" y="46" font-size="23" font-weight="700">A   Calenta 40L · PCU-03 P5</text>
-<text x="995" y="46" text-anchor="end" font-size="19" fill="#ffce88">USB disconnected</text>
-<g font-size="20"><rect x="40" y="68" width="300" height="96" rx="14" fill="#123642"/><rect x="700" y="68" width="300" height="96" rx="14" fill="#172f44"/>
-<text x="60" y="104">ESP32 · VIN</text><text x="60" y="145">GND</text><text x="720" y="104">DDR · Supply</text><text x="720" y="145">Supply return</text>
-<path stroke="#ffce88" stroke-width="4" d="M700 97H340l15 -8m-15 8 15 8"/><path stroke="#95f0cd" stroke-width="4" d="M340 138H700"/>
-<text x="520" y="199" text-anchor="middle" fill="#bfd7e2" font-size="17">Power only · Verify ratings and pinout for your hardware · Use A or B, never both</text></g>
-<path d="M40 222H1000" stroke="#487688"/>
-<g transform="translate(0 230)"><text x="40" y="52" font-size="23" font-weight="700">B   USB + isolated adapter</text>
-<text x="998" y="52" text-anchor="end" font-size="21" fill="#c2d7e5">3.3 V UART  ·  9600 8N1</text>
-<rect x="40" y="89" width="300" height="302" rx="16" stroke="#487688" stroke-width="2" fill="#123642"/>
-<rect x="700" y="89" width="300" height="302" rx="16" stroke="#487688" stroke-width="2" fill="#172f44"/>
-<text x="64" y="133" font-size="22" font-weight="bold">ESP32 · UART2</text>
-<text x="725" y="133" font-size="22" font-weight="bold">DDR · UART 3.3 V</text>
-<path d="M64 151H315M725 151H976" stroke="#54717f"/>
-<g font-family="DejaVu Sans Mono,monospace" font-size="22">
-<text x="64" y="202">GPIO16 / RX2</text><text x="726" y="202">TX / OUT</text>
-<text x="64" y="275">GPIO17 / TX2</text><text x="726" y="275">RX / IN</text>
-<text x="64" y="348">GND</text><text x="726" y="348">GND</text>
-</g>
-<g fill="none" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
-<path stroke="#ff976f" d="M700 194H340M376 181L354 194L376 207"/>
-<path stroke="#7accff" d="M340 267H700M664 254L686 267L664 280"/>
-<path stroke="#7de4bd" d="M340 340H700"/>
-</g>
-<g fill="#101d2a" stroke-width="5">
-<g stroke="#ff976f"><circle cx="340" cy="194" r="8"/><circle cx="700" cy="194" r="8"/></g>
-<g stroke="#7accff"><circle cx="340" cy="267" r="8"/><circle cx="700" cy="267" r="8"/></g>
-<g stroke="#7de4bd"><circle cx="340" cy="340" r="8"/><circle cx="700" cy="340" r="8"/></g>
-</g>
-<g text-anchor="middle" font-size="18" font-weight="bold">
-<text x="520" y="183" fill="#ffb394">RX ← TX</text>
-<text x="520" y="256" fill="#9cd8ff">TX → RX</text>
-<text x="520" y="329" fill="#95f0cd">GND</text>
-</g>
-<path d="M174 391v18h32v-18" fill="#adc7d8"/>
-<text x="190" y="446" font-size="19" text-anchor="middle">USB · 5 V</text>
-<text x="520" y="446" fill="#ffce88" font-size="19" text-anchor="middle">VIN / 3V3 · NC</text>
-<text x="850" y="446" fill="#bfd7e2" font-size="19" text-anchor="middle">ESP32 ↔ UART</text>
-</g></g></svg>
+<text x="38" y="46" font-size="26" font-weight="bold">Calenta 40L · PCU-03 P5</text><text x="1000" y="46" font-size="21" text-anchor="end" fill="#a2d8fa">ESP32-WROOM-32 · USB disconnected</text>
+<rect x="36" y="86" width="270" height="314" rx="20" fill="#1e3346" stroke="#698295"/>
+<g font-size="21" text-anchor="middle"><text x="171" y="123">Latch facing you</text>
+<path d="M142 245h58v132h-58Z" stroke="#92aabf" fill="#253e54"/><path d="M150 365h42" stroke="#92aabf"/>
+<path d="M171 400v65" stroke="#04090e" stroke-width="54"/>
+<text x="171" y="495">Cable down</text></g>
+<rect x="715" y="87" width="290" height="313" rx="20" fill="#163443"/>
+<g font-size="20" font-weight="bold"><text x="82" y="168" text-anchor="middle">A</text><rect x="68" y="185" width="28" height="51" fill="#ffcf47" stroke="#aed0de" rx="5"/><text x="343" y="144">A · Yellow</text><path d="M485 137H715" stroke="#adc5d6" stroke-width="12"/><path d="M485 137H715" stroke="#ffcf47" stroke-width="9"/><text x="742" y="144">VIN · supply</text>
+<text x="141" y="168" text-anchor="middle">B</text><rect x="127" y="185" width="28" height="51" fill="#ff7178" stroke="#aed0de" rx="5"/><text x="343" y="215">B · Red</text><path d="M485 208H715" stroke="#adc5d6" stroke-width="12"/><path d="M485 208H715" stroke="#ff7178" stroke-width="9"/><text x="742" y="215">RX2 · GPIO16</text>
+<text x="200" y="168" text-anchor="middle">C</text><rect x="186" y="185" width="28" height="51" fill="#090b0f" stroke="#aed0de" rx="5"/><text x="343" y="286">C · Black</text><path d="M485 279H715" stroke="#adc5d6" stroke-width="12"/><path d="M485 279H715" stroke="#090b0f" stroke-width="9"/><text x="742" y="286">TX2 · GPIO17</text>
+<text x="259" y="168" text-anchor="middle">D</text><rect x="245" y="185" width="28" height="51" fill="#4dd49e" stroke="#aed0de" rx="5"/><text x="343" y="357">D · Green</text><path d="M485 350H715" stroke="#adc5d6" stroke-width="12"/><path d="M485 350H715" stroke="#4dd49e" stroke-width="9"/><text x="742" y="357">GND · return</text></g>
+<g font-size="18"><text x="344" y="444">A–D mark photo positions, not factory pin numbers.</text><text x="344" y="477">One cable carries both power and UART data.</text><text x="344" y="510" fill="#ffce88">Verify pinout, voltage, current and isolation before use.</text></g></g></svg>

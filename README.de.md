@@ -13,35 +13,30 @@ Lokale Überwachung und Bedienung von Remeha-Heizgeräten über MQTT. Der ESP32 
 **Kompatibilität prüfen.** Referenzgerät ist eine Calenta 40L mit PCU-03 P5. [25 DDR-Profile](docs/profiles.md) sind hinterlegt. Weitere Geräte wurden nur mit simulierten Daten getestet. Dieses unabhängige Projekt unterstützt weder Avanta noch MCBA.
 
 ## ESP32 einrichten
-
-Verwende einen ESP32-WROOM-32 mit Tasmota, Berry, Dateisystem und MQTT. Die Referenzversion ist Tasmota 16.0.0.8.
+Andere ESP32-Boards sind mit einer Tasmota-Version mit Berry, MQTT, Dateisystem, benötigter Kryptografie und freier UART möglich. Das Beispiel nutzt einen ESP32-WROOM-32 mit Tasmota 16.0.0.8. Pinbelegung und Versorgung prüfen. Diese Berry-App läuft nicht auf dem ESP8266. [Tasmota Berry](https://tasmota.github.io/docs/Berry-Introduction/)
 
 ### Kabel am ESP32 anlöten
 
-**A · Referenzaufbau Calenta 40L (PCU-03 P5).** Der DDR-Serviceanschluss versorgt den ESP32 über das Kabel direkt an **VIN**. Die Rückleitung liegt an GND. USB bleibt im Betrieb getrennt. Vor dem Flashen über USB das Servicekabel abziehen.
+**Ein Kabel für Strom und Daten.** Bei dieser Calenta 40L (PCU-03 P5) führen alle vier Adern direkt vom Servicestecker zum ESP32. Der Kessel versorgt das Board über VIN und GND. RX2 und TX2 übertragen UART-Daten mit 9600 8N1. Dieser Aufbau kommt ohne Zwischenadapter und USB-Versorgung aus.
 
-Vorher den VIN-Bereich der Platine, Spannung, Polarität, Stromreserve für WLAN-Spitzen, Signalpegel und galvanische Trennung prüfen. Steckertyp und Kontaktbelegung sind unbestätigt. Keine RJ11-Belegung voraussetzen. Das Smart Service Tool belegt keine ausreichende Stromreserve für einen ESP32. Bei fehlenden Angaben Variante B verwenden.
+![Calenta 40L ↔ ESP32](docs/uart.svg)
 
-![Anschlussplan für ESP32 und isolierten Adapter](docs/uart.svg)
+Die [Calenta-40L-Anleitung, §6.5.7, S. 45](https://documentation.remeha.nl/wp-content/uploads/sites/68/2025/12/Installatie-en-servicehandleiding-Calenta-40L-NL-V10.pdf#page=45) nennt eine Telefonbuchse für die Recom-Schnittstelle. RJ11, elektrische Daten und Pinbelegung sind dort nicht angegeben. **Rastnase zum Betrachter, Kabel nach unten**. A–D bezeichnen die Positionen im Foto von links nach rechts.
 
-**B · Isolierter UART-Adapter mit USB-Versorgung.** Die folgenden Lötschritte gelten für diese Variante. Die Stromversorgung vom Heizgerät bleibt getrennt.
+| Stecker | ESP32 |
+|:---:|:---:|
+| <img src="docs/plug.webp" alt="Calenta · Rastnase" width="280"> | <img src="docs/board.jpg" alt="ESP32 · VIN, RX2, TX2, GND" width="280"> |
 
-Der Plan zeigt die **3,3-V-Logikseite eines galvanisch getrennten DDR-Adapters**. Die Steckerform gibt keine Auskunft über Pinbelegung, Aderfarben oder Spannung. Kesselanschluss, RS-232 und 5-V-Logik niemals direkt mit ESP32-GPIOs verbinden.
+| Position | Ader | ESP32 | Funktion |
+|---|---|---|---|
+| A | Gelb | VIN | Versorgung vom Kessel |
+| B | Rot | RX2 · GPIO16 | Kessel TX → ESP RX |
+| C | Schwarz | TX2 · GPIO17 | ESP TX → Kessel RX |
+| D | Grün | GND | Masse |
 
-| Adapter auf der ESP-Seite | ESP32-Lötpad | Richtung |
-|---|---|---|
-| TX / OUT | RX2 · GPIO16 | Zum ESP32 |
-| RX / IN | TX2 · GPIO17 | Vom ESP32 |
-| GND der Logikseite | GND | Gemeinsame Masse auf der ESP-Seite |
-| Weitere Ader | Einzeln isolieren | Versorgung über USB |
-
-1. USB und Adapter trennen und das Kabel beidseitig abziehen. Jede Ader mit einem Durchgangsprüfer zuordnen und beide Enden beschriften. Prüfen, ob der Adapter 3,3-V-UART liefert und GPIO16 und GPIO17 frei sind.
-2. Schrumpfschlauch aufschieben. Etwa 3 mm abisolieren, Litzen verdrillen und leicht verzinnen. Mit feiner Spitze, Flussmittel und guter Belüftung arbeiten.
-3. USB zum Körper ausrichten und die Aufdrucke prüfen. Zuerst GND, dann Adapter-TX an RX2 und Adapter-RX an TX2 löten. Pad und Ader gleichzeitig erwärmen, wenig Lot zuführen und bis zum Erstarren ruhig halten.
-4. Verbindungen auf Durchgang und benachbarte Pads auf Lötbrücken prüfen. Freie Adern isolieren und eine Zugentlastung am Kabelmantel anbringen. Bei USB-Versorgung VIN und 3V3 frei lassen. Die galvanische Trennung nicht überbrücken.
-5. Die [Berry-Software](tasmota/autoexec.be) verwendet GPIO16 als RX und GPIO17 als TX bei 9600 8N1. Nach dem Start Gerätetyp und Messwerte vor der Bedienung prüfen.
-
-[Espressif · ESP32](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html) · [GPIO](https://docs.espressif.com/projects/esp-faq/en/latest/hardware-related/hardware-design.html) · [Berry UART](https://tasmota.github.io/docs/Berry/)
+1. Kontaktbelegung, Polarität, Spannung, Spitzenstrom, Isolation und 3,3-V-UART-Pegel am konkreten Gerät prüfen. Bei Unsicherheit nicht anschließen. Aderfarben können abweichen.
+2. Beide Enden abziehen. Jede Ader auf Durchgang prüfen, beschriften, abisolieren und verzinnen. An die markierten Pads löten, auf Lötbrücken prüfen, isolieren und eine Zugentlastung vorsehen.
+3. Vor dem Flashen über USB das Kesselkabel abziehen. Niemals beide Versorgungen kombinieren. Vor Freigabe der Bedienung Gerätetyp und Messwerte prüfen.
 
 ### Gateway laden
 
