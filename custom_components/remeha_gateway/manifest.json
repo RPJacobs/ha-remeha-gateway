@@ -1,0 +1,20 @@
+{
+  "domain": "remeha_gateway",
+  "name": "Remeha Gateway",
+  "codeowners": [
+    "@RPJacobs"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "frontend",
+    "http",
+    "websocket_api",
+    "mqtt",
+    "recorder"
+  ],
+  "documentation": "https://github.com/RPJacobs/ha-remeha-gateway",
+  "integration_type": "device",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/RPJacobs/ha-remeha-gateway/issues",
+  "version": "1.2.1"
+}

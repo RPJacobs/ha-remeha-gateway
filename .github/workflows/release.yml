@@ -1,0 +1,44 @@
+name: Build and release
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 tests/test_metrics.py
+      - run: python3 tools/package.py
+      - run: for file in custom_components/remeha_gateway/dashboard_assets/*.js; do node --input-type=module --check < "$file"; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packages
+          path: dist/
+          retention-days: 7
+  publish:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: packages
+          path: dist
+      - name: Publish verified packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$GITHUB_REF_NAME" = "v$(jq -r .version custom_components/remeha_gateway/manifest.json)"
+          (cd dist && sha256sum --check SHA256SUMS.txt)
+          gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --title "Remeha Gateway $GITHUB_REF_NAME" --notes-file docs/release.md

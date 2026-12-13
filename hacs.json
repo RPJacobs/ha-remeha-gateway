@@ -1,0 +1,7 @@
+{
+  "name": "Remeha Gateway",
+  "homeassistant": "2026.12.0",
+  "render_readme": true,
+  "zip_release": true,
+  "filename": "remeha_gateway.zip"
+}

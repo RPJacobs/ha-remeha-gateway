@@ -1,0 +1,141 @@
+<style>
+body>div:has(>#caHome){width:min(590px,calc(100vw - 24px));min-width:0!important}
+#caHome{font:14px/1.26 system-ui,sans-serif;letter-spacing:normal;color:#f1eeea;text-align:left;background:#141414;border-radius:14px;padding:12px;margin:2px 0 16px;font-variant-numeric:tabular-nums}
+#caHome *{box-sizing:border-box}
+#caHome .head{padding:12px;border:1px solid #554538;border-radius:13px;background:radial-gradient(ellipse at 38% -20%,#3e2d21,transparent 71%),#1b1b1b}
+#caHome .brand{display:flex;justify-content:space-between;align-items:center;color:#eac18b;font-size:13px;font-weight:800;letter-spacing:1.6px}
+#caHome #caLink{font-size:11px;letter-spacing:0;font-weight:600;color:#aaa}
+#caHome .online #caLink{color:#8eddb7}
+#caHome .hero{margin-top:12px;display:grid;grid-template-columns:1fr .85fr 1.35fr;align-items:center;gap:7px;text-align:center}
+#caHome .readout{display:grid;gap:3px}
+#caHome .readout small,#caHome .summary small{font-weight:750;letter-spacing:1.2px;font-size:11px;color:#eac18b}
+#caHome .readout strong{font-size:clamp(16px,4.2vw,24px);white-space:nowrap;line-height:1.23}
+#caHome .summary{display:grid;gap:5px;font-size:12px;overflow-wrap:anywhere}
+#caHome .summary span{color:#ccc;font-size:11px}
+#caHome #caBurn{color:#f5c388;font-size:11px;font-weight:600}
+#caHome .ring{aspect-ratio:1;border:1px solid #665344;box-shadow:inset 0 0 0 4px #272627,inset 0 0 0 6px #4c443c;background:#171717;border-radius:50%;display:grid;place-items:center;max-width:115px;width:100%;margin:auto}
+#caHome .ring svg{width:53%;height:auto;opacity:.5;filter:grayscale(1)}
+#caHome .lit svg{opacity:1;filter:drop-shadow(0 1px 9px #fc822e77)}
+#caHome .lit{background:radial-gradient(#61361a,#1a1918 68%);border-color:#cf8b45}
+#caHome .section{font-size:15px;font-weight:600;padding:13px 2px 7px;display:flex;align-items:center;gap:8px}
+#caHome .cards{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#caHome .metric{display:flex;align-items:center;background:#212121;border:1px solid #393939;gap:9px;padding:9px;border-radius:10px}
+#caHome .metric svg,#caHome .section svg{display:block;width:21px;height:21px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:#63a8d7}
+#caHome .metric.active svg{color:#ffc450}
+#caHome .metric.inactive svg{color:#9e9e9e}
+#caHome .metric span{display:block;font-weight:600;font-size:12px;color:#dadada}
+#caHome .metric b{display:block;margin-top:3px;font-size:15px;font-weight:500;white-space:nowrap}
+#caHome .section svg{width:16px;height:16px;color:#dedede}
+@media(max-width:400px){#caHome{padding:7px}#caHome .head{padding:9px}#caHome .metric{gap:6px;padding:7px 5px}#caHome .metric svg{width:16px}#caHome .metric span{font-size:11px}#caHome .summary{font-size:11px}#caHome .brand{font-size:11px}#caHome .summary small{letter-spacing:.5px}}
+</style>
+<div id="caHome">
+<div class="head"><div class="brand">LIVE METINGEN<span id="caLink">Verbinden…</span></div>
+<div class="hero">
+<div class="readout"><small>AANVOER</small><strong id="caFlow">—</strong><small>RETOUR</small><strong id="caRet">—</strong></div>
+<div class="ring" id="caRing" aria-hidden="true"><svg viewBox="0 0 72 92"><path fill="#fa852f" d="M37 1C39 17 58 26 55 42Q62 38 63 29C83 64 66 90 36 90S-10 62 8 34Q8 47 17 49C13 30 30 24 37 1Z"/><path fill="#ffd46a" d="M35 32C32 48 48 51 46 63Q52 60 53 53C65 79 46 86 35 86S8 78 19 55Q19 63 25 65C22 53 34 47 35 32Z"/></svg></div>
+<div class="summary"><small>KETELSTATUS</small><b id="caMode">—</b><span id="caPhase"></span><span id="caBurn">Brandervermogen —</span></div>
+</div></div><div id="caGrid"></div></div>
+<script>
+(()=>{
+const id=x=>document.getElementById('ca'+x),root=id('Home'),mode={"0": "Ketel staat stand-by", "1": "Warmtevraag", "2": "Brander start op", "3": "Brander verwarmt de cv", "4": "Brander verwarmt het tapwater", "5": "Brander schakelt uit", "6": "Warmtevraag is voorbij", "8": "Brander pauzeert door de regeling", "9": "Ketel is tijdelijk geblokkeerd", "10": "Ketel vergrendeld", "11": "Schoorsteenvegerstand L (P5)", "12": "Schoorsteenvegerstand h (P5)", "13": "Schoorsteenvegerstand H (P5)", "15": "Handmatige warmtevraag", "16": "Vorstbeveiliging ketel", "17": "Ontluchtingsprogramma (P5)"},phase={"0": "Ketel staat stand-by", "1": "Ketel wacht om snel achter elkaar starten te voorkomen", "2": "Hydraulische klep opent", "3": "Circulatiepomp start", "4": "Ketel wacht op de juiste temperaturen om te ontsteken", "10": "Externe gasklep opent", "11": "Recirculatiebeveiliging", "12": "Rookgasklep opent", "13": "Ventilator spoelt v\u00f3\u00f3r de ontsteking", "14": "Ketel wacht op toestemming om te starten", "15": "Ketel schakelt de brander in", "16": "VPS-test", "17": "Brander bereidt ontsteking voor", "18": "Brander ontsteekt", "19": "Ketel controleert of er een vlam is", "20": "Ventilator spoelt tussen ontstekingspogingen", "30": "Ketel regelt de watertemperatuur", "31": "Intern setpunt begrensd", "32": "Ketel stuurt het brandervermogen bij", "33": "Water warmt snel op. Ketel verlaagt het vermogen", "34": "Water warmt snel op. Ketel draait op laag vermogen", "35": "Water warmt te snel op. Ketel blokkeert tijdelijk", "36": "Ketel verhoogt het vermogen om de vlam stabiel te houden", "37": "Ketel wacht tot de temperatuur stabiel is", "38": "Ketel start vanuit koude toestand", "39": "Vermogen begrensd door rookgastemperatuur", "40": "Brander is uit", "41": "Ventilator draait nog even door", "42": "Recirculatiebeveiliging", "43": "Rookgasklep sluit", "44": "Ventilator stopt", "45": "Externe gasklep sluit", "60": "Circulatiepomp draait nog even door", "61": "Circulatiepomp is uit", "62": "Hydraulische klep sluit", "63": "Wachttijd voor een volgende branderstart gaat in", "255": "Wachttijd na reset"};
+const paths=[
+'M3 18a10 10 0 1 1 18 0H3ZM12 14l4-6M7 10l-1-1M12 7V5M17 10l1-1',
+'M7 20V4m-4 4 4-4 4 4m6-4v16m-4-4 4 4 4-4',
+'M4 4h16v16H4zM7 12a5 5 0 1 0 10 0 5 5 0 1 0-10 0Zm4-2 3 2-3 2z',
+'M10 10C-2 13 0 3 6 4c4 0 3 3 5 5M14 10C11-2 21 0 20 6c0 4-3 3-5 5M14 14c12-3 10 7 4 6-4 0-3-3-5-5M10 14c3 12-7 10-6 4 0-4 3-3 5-5M10 12a2 2 0 1 0 4 0 2 2 0 1 0-4 0Z',
+'M3 10h18v10H3zM7 10v10m5-10v10m5-10v10M7 7c-3-3 2-3 0-5m5 5c-3-3 2-3 0-5m5 5c-3-3 2-3 0-5',
+'M6 5q0-3 3-3h6q3 0 3 3v14H6ZM9 19v3m6-3v3M10 7a2 2 0 1 0 4 0 2 2 0 1 0-4 0ZM10 15h4',
+'M9 14V5a3 3 0 0 1 6 0v9a5 5 0 1 1-6 0ZM12 9v9',
+'M12 2C10 6 5 11 5 15a7 7 0 1 0 14 0c0-4-5-9-7-13Z',
+'M2 8h13a6 6 0 0 1 6 6v2h-5v-2a1 1 0 0 0-1-1H2ZM8 8V4m-3 0h6M18 19v2',
+'M14 2 5 14h6l-1 8 9-13h-6Z'];
+const icon=i=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[i]+'"/></svg>';
+const entries=[['Waterdruk','pressure',' bar',2,0],['Aanvoer / retour Δ','temperature_difference',' °C',2,1],['Pomp','pump_speed','%',0,2],['Ventilator','fan_speed',' rpm',0,3],['Aan/uit-vraag','ch_demand','',0,4],['Warmwatervraag','dhw_demand','',0,5],['Branderautomaat','boiler_temperature',' °C',1,6],['Boilervat','cylinder_temperature',' °C',1,7],['CV-setpoint','ch_setpoint',' °C',1,4],['Tapwater-setpoint','dhw_setpoint',' °C',1,7],['Tapwaterdebiet','dhw_flow_rate',' L/min',2,8],['Ionisatiestroom','ionisation_current',' µA',1,9]];
+id('Grid').innerHTML=['Ketelstatus','Temperaturen'].map((name,g)=>'<div class="section">'+icon(g?6:0)+name+'</div><div class="cards">'+entries.slice(6*g,6*g+6).map(([label,key,u,d,i])=>'<div class="metric">'+icon(i)+'<div><span>'+label+'</span><b id="ca'+key+'">—</b></div></div>').join('')+'</div>').join('');
+const fmt=(n,d=1,u=' °C')=>Number.isFinite(n)?n.toLocaleString('nl-NL',{minimumFractionDigits:d,maximumFractionDigits:d})+u:'—';
+const signals={"requested_power": "Gewenst maximumvermogen", "modulating_demand": "Modulerende warmtevraag", "ignition_active": "Ontsteking actief", "gas_valve_open": "Gasklep open", "pump_running": "Circulatiepomp actief", "dhw_eco": "Tapwater in ecostand", "modulating_controller": "Modulerende regelaar", "frost_protection": "Vorstbeveiliging actief", "dhw_blocked": "Tapwater geblokkeerd", "legionella_cycle": "Legionellaprogramma actief", "blocking_contact": "Blokkeercontact gesloten", "release_contact": "Vrijgavecontact gesloten", "tap_contact": "Tapschakelaar gesloten", "gas_pressure_contact": "Minimumgasdrukcontact gesloten", "ch_enabled": "Cv-vrijgave", "dhw_enabled": "Tapwatervrijgave", "external_diverter_contact": "Externe driewegklep · contact gesloten", "external_gas_contact": "Externe gasklep · contact gesloten", "cylinder_pump_contact": "Boilerpomp · contact gesloten", "external_ch_pump": "Externe cv-pomp · aanstuursignaal", "status_contact": "Meldrelais · contact gesloten", "ot_smart_power": "OpenTherm Smart Power", "hru_contact": "WTW · contact gesloten"},details=document.createElement('details');
+details.style.cssText='margin-top:12px;border-top:1px solid #444;padding:12px 2px 3px';
+details.innerHTML='<summary style="cursor:pointer;color:#eac18b;font-weight:bold">Regeling en contacten · 23 signalen</summary><p style="color:#bbb">PCU-03 P5 · Contacten geven de elektrische stand weer. Onderdelen kunnen optioneel zijn.</p>';
+root.append(details);
+const fault=document.createElement('div');fault.style.cssText='color:#ffcd85;margin:8px 0';root.insertBefore(fault,details);
+const faultNames=[{"0": "Geheugenmodule voor instellingen ontbreekt", "1": "Ketel meldt ongeldige veiligheidsinstellingen", "2": "Kortsluiting in de aanvoersensor", "3": "Verbinding met de aanvoersensor is onderbroken", "4": "Warmtewisselaar is te koud", "5": "Warmtewisselaar is te heet", "6": "Kortsluiting in de retoursensor", "7": "Verbinding met de retoursensor is onderbroken", "8": "Retourwater is te koud", "9": "Retourwater is te heet", "10": "Aanvoer te warm ten opzichte van retour", "11": "Retour te warm ten opzichte van aanvoer", "12": "Beveiliging is ingegrepen omdat de warmtewisselaar te heet is", "14": "Brander kon vijf keer achter elkaar niet starten", "16": "Ketel meet ten onrechte een vlamsignaal", "17": "Veiligheidsprint meldt een fout bij de gasklep", "34": "Ventilator meldt een storing", "35": "Ketel detecteert verwisselde aanvoer en retour", "36": "Brander is vijf keer zijn vlam kwijtgeraakt", "37": "Geen goede verbinding met de veiligheidsprint", "38": "Geen goede verbinding met de uitbreidingsprint", "39": "Een extern signaal houdt de ketel vergrendeld", "40": "Test van de warmteterugwinning is mislukt", "255": "Geen actieve vergrendeling"}, {"0": "Ketel meldt een fout in de instellingen", "1": "Aanvoerwater is heter dan de grenswaarde", "2": "Aanvoerwater warmt te snel op", "7": "Aanvoer en retour verschillen te veel in temperatuur", "8": "Ketel wacht op een extern vrijgavesignaal", "9": "Fase en nul van de voeding zijn verwisseld", "10": "Een extern signaal blokkeert de ketel", "11": "Externe blokkering of vorstbeveiliging is actief", "13": "Geen goede verbinding met de uitbreidingsprint", "14": "Cv-waterdruk is te laag", "15": "Gasdruk is te laag", "16": "Veiligheidsprint wordt niet herkend of is verkeerd ingesteld", "17": "Fout in de standaardinstellingen van de ketel", "18": "Geheugenmodule wordt niet herkend of is verkeerd ingesteld", "19": "Ketel herkent de toestelinstellingen niet", "20": "Ketel initialiseert de instellingen", "21": "Geen goede verbinding met de veiligheidsprint", "22": "Brander is tijdens bedrijf zijn vlam kwijtgeraakt", "25": "Veiligheidsprint meldt een interne fout", "26": "Storing boilervatsensor", "27": "Storing sensor tapwaterinlaat", "255": "Geen actieve blokkering"}];
+for(const [k,name] of Object.entries(signals)){
+ const row=document.createElement('div'),label=document.createElement('span'),value=document.createElement('b');
+ row.style.cssText='display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #333';
+ label.textContent=name;value.id='caSig'+k;value.style.whiteSpace='nowrap';row.append(label,value);details.append(row);
+}
+function displaySignals(s){
+ const notes=[];
+ [s.lockout_code,s.blocking_code].forEach((v,i)=>{if(v!=null&&v!==255)notes.push((i?'b':'E')+v+' · '+(faultNames[i][v]||'Onbekende code'))});
+ fault.textContent=notes.join(' / ');fault.hidden=!notes.length;
+ for(const k of Object.keys(signals)){
+  const e=id('Sig'+k),v=s[k];
+  e.textContent=typeof v==='boolean'?(v?'Ja':'Nee'):k==='requested_power'?fmt(v,0,' %'):(v==null?'—':v);
+  e.style.color=v===true?'#ffcd85':'#dedede';
+ }
+}
+
+function show(s,why){
+ displaySignals(s||{});
+ id('Link').textContent=s?'● Live':why;root.firstElementChild.classList.toggle('online',!!s);
+ s=s||{};id('Flow').textContent=fmt(s.flow_temperature);id('Ret').textContent=fmt(s.return_temperature);
+ id('Ring').classList.toggle('lit',s.flame_detected===true);
+ id('Mode').textContent=mode[s.status_code]!==undefined?mode[s.status_code]:(s.status_code==null?'—':'Status '+s.status_code);
+ id('Phase').textContent=phase[s.substatus_code]!==undefined?phase[s.substatus_code]:(s.substatus_code==null?'':'Fase '+s.substatus_code);
+ id('Burn').textContent='Brandervermogen '+fmt(s.burner_power,0,'%');
+ for(const [,k,u,d] of entries){const val=s[k],e=id(k);e.textContent=typeof val==='boolean'?(val?'Aan':'Uit'):fmt(val,d,u);e.parentNode.parentNode.className='metric'+(typeof val==='boolean'?(val?' active':' inactive'):'')}
+}
+let busy=false;
+async function read(){
+ if(document.hidden||busy)return;busy=true;
+ try{const r=await fetch('/calenta-live',{cache:'no-store',signal:AbortSignal.timeout(3500)});if(!r.ok)throw Error();const v=await r.json();show(v.status,v.busy?'Bezig…':'Geen meting')}
+ catch{show(null,'Offline')}finally{busy=false}
+}
+read();setInterval(read,1000);document.addEventListener('visibilitychange',read);
+})();
+;(()=>{
+const box=document.createElement('details'),head=document.createElement('summary'),content=document.createElement('div');
+box.style.cssText='margin-top:12px;border-top:1px solid #444;padding:12px 2px 3px';
+head.textContent='Bedrijfstellers en storingsgeheugen';
+head.style.cssText='cursor:pointer;color:#eac18b;font-weight:bold';
+box.append(head,content);document.getElementById('caHome').append(box);
+const titles=["Draaiuren cv- en tapwaterpomp", "Driewegklep in tapwaterstand \u00b7 uren", "Branderuren totaal", "Branderuren tapwater", "Uren onder spanning", "Pompstarts totaal", "Cycli driewegklep", "Branderstarts tapwater", "Branderstarts totaal", "Mislukte branderstarts", "Vlamwegval totaal", "Toestelidentificatie", "Blokkeringen in geheugen", "Vergrendelingen in geheugen"],lookup={"BLOCKING": {"0": "Ketel meldt een fout in de instellingen", "1": "Aanvoerwater is heter dan de grenswaarde", "2": "Aanvoerwater warmt te snel op", "7": "Aanvoer en retour verschillen te veel in temperatuur", "8": "Ketel wacht op een extern vrijgavesignaal", "9": "Fase en nul van de voeding zijn verwisseld", "10": "Een extern signaal blokkeert de ketel", "11": "Externe blokkering of vorstbeveiliging is actief", "13": "Geen goede verbinding met de uitbreidingsprint", "14": "Cv-waterdruk is te laag", "15": "Gasdruk is te laag", "16": "Veiligheidsprint wordt niet herkend of is verkeerd ingesteld", "17": "Fout in de standaardinstellingen van de ketel", "18": "Geheugenmodule wordt niet herkend of is verkeerd ingesteld", "19": "Ketel herkent de toestelinstellingen niet", "20": "Ketel initialiseert de instellingen", "21": "Geen goede verbinding met de veiligheidsprint", "22": "Brander is tijdens bedrijf zijn vlam kwijtgeraakt", "25": "Veiligheidsprint meldt een interne fout", "26": "Storing boilervatsensor", "27": "Storing sensor tapwaterinlaat", "255": "Geen actieve blokkering"}, "LOCKOUT": {"0": "Geheugenmodule voor instellingen ontbreekt", "1": "Ketel meldt ongeldige veiligheidsinstellingen", "2": "Kortsluiting in de aanvoersensor", "3": "Verbinding met de aanvoersensor is onderbroken", "4": "Warmtewisselaar is te koud", "5": "Warmtewisselaar is te heet", "6": "Kortsluiting in de retoursensor", "7": "Verbinding met de retoursensor is onderbroken", "8": "Retourwater is te koud", "9": "Retourwater is te heet", "10": "Aanvoer te warm ten opzichte van retour", "11": "Retour te warm ten opzichte van aanvoer", "12": "Beveiliging is ingegrepen omdat de warmtewisselaar te heet is", "14": "Brander kon vijf keer achter elkaar niet starten", "16": "Ketel meet ten onrechte een vlamsignaal", "17": "Veiligheidsprint meldt een fout bij de gasklep", "34": "Ventilator meldt een storing", "35": "Ketel detecteert verwisselde aanvoer en retour", "36": "Brander is vijf keer zijn vlam kwijtgeraakt", "37": "Geen goede verbinding met de veiligheidsprint", "38": "Geen goede verbinding met de uitbreidingsprint", "39": "Een extern signaal houdt de ketel vergrendeld", "40": "Test van de warmteterugwinning is mislukt", "255": "Geen actieve vergrendeling"}, "STATUS": {"0": "Ketel staat stand-by", "1": "Warmtevraag", "2": "Brander start op", "3": "Brander verwarmt de cv", "4": "Brander verwarmt het tapwater", "5": "Brander schakelt uit", "6": "Warmtevraag is voorbij", "8": "Brander pauzeert door de regeling", "9": "Ketel is tijdelijk geblokkeerd", "10": "Ketel vergrendeld", "11": "Schoorsteenvegerstand L (P5)", "12": "Schoorsteenvegerstand h (P5)", "13": "Schoorsteenvegerstand H (P5)", "15": "Handmatige warmtevraag", "16": "Vorstbeveiliging ketel", "17": "Ontluchtingsprogramma (P5)"}, "PHASES": {"0": "Ketel staat stand-by", "1": "Ketel wacht om snel achter elkaar starten te voorkomen", "2": "Hydraulische klep opent", "3": "Circulatiepomp start", "4": "Ketel wacht op de juiste temperaturen om te ontsteken", "10": "Externe gasklep opent", "11": "Recirculatiebeveiliging", "12": "Rookgasklep opent", "13": "Ventilator spoelt v\u00f3\u00f3r de ontsteking", "14": "Ketel wacht op toestemming om te starten", "15": "Ketel schakelt de brander in", "16": "VPS-test", "17": "Brander bereidt ontsteking voor", "18": "Brander ontsteekt", "19": "Ketel controleert of er een vlam is", "20": "Ventilator spoelt tussen ontstekingspogingen", "30": "Ketel regelt de watertemperatuur", "31": "Intern setpunt begrensd", "32": "Ketel stuurt het brandervermogen bij", "33": "Water warmt snel op. Ketel verlaagt het vermogen", "34": "Water warmt snel op. Ketel draait op laag vermogen", "35": "Water warmt te snel op. Ketel blokkeert tijdelijk", "36": "Ketel verhoogt het vermogen om de vlam stabiel te houden", "37": "Ketel wacht tot de temperatuur stabiel is", "38": "Ketel start vanuit koude toestand", "39": "Vermogen begrensd door rookgastemperatuur", "40": "Brander is uit", "41": "Ventilator draait nog even door", "42": "Recirculatiebeveiliging", "43": "Rookgasklep sluit", "44": "Ventilator stopt", "45": "Externe gasklep sluit", "60": "Circulatiepomp draait nog even door", "61": "Circulatiepomp is uit", "62": "Hydraulische klep sluit", "63": "Wachttijd voor een volgende branderstart gaat in", "255": "Wachttijd na reset"}};
+const bytes=h=>Array.from(h.match(/../g)||[],n=>parseInt(n,16)),word=(a,i)=>a[i]*256+a[i+1],fmt=v=>v.toLocaleString('nl-NL');
+function line(parent,label,value){
+ const row=document.createElement('div');row.style.cssText='display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #333';
+ const n=document.createElement('span'),v=document.createElement('b');n.textContent=label;v.textContent=value;v.style.textAlign='right';row.append(n,v);parent.append(row);
+}
+function heading(t){const h=document.createElement('p');h.style.cssText='font-weight:bold;color:#eac18b';h.textContent=t;content.append(h)}
+function render(p){
+ const d=p.data;content.replaceChildren();
+ if(!d||p.error||p.age>1050){heading('Geen actuele servicegegevens');return}
+ const id=bytes(d.id),a=bytes(d.counts);
+ if(id[0]!==10||id[7]!==5||a.length!==22){heading('Afwijkend toestelprofiel');return}
+ heading('PCU-03 P5 · '+Math.floor(p.age/60)+' min geleden uitgelezen');
+ line(content,'Toestelcode',id[0]);line(content,'dF / dU',id[1]+' / '+id[2]);
+ line(content,'Software / parameters (hex)','0x'+d.id.slice(10,12)+' / 0x'+d.id.slice(12,14));
+ heading('Bedrijfstellers');
+ [2,2,2,1,2,8,8,8,8,1,1].forEach((scale,i)=>line(content,titles[i],fmt(word(a,i*2)*scale)+(i<5?' h':'')));
+ for(const [tag,n,table,title] of [['b',id[8],lookup.BLOCKING,'Blokkeringen'],['e',id[9],lookup.LOCKOUT,'Vergrendelingen']]){
+  heading(title+' in geheugen · '+d[tag].length);
+  for(let i=0;i<d[tag].length;i++){
+   const f=bytes(d[tag][(n-1-i)%16]),item=document.createElement('details'),summary=document.createElement('summary');
+   summary.style.cssText='padding:8px 0;cursor:pointer';summary.textContent=tag.toUpperCase()+String(f[0]).padStart(2,'0')+' · '+fmt(word(f,2)*2)+' h · '+(table[f[0]]||'Onbekend');
+   item.append(summary);content.append(item);
+   line(item,'Aantal',f[1]);line(item,'Status',lookup.STATUS[f[4]]||f[4]);line(item,'Fase',lookup.PHASES[f[5]]||f[5]);
+   ['Aanvoer','Retour','Boilervat','Buiten','Intern setpunt'].forEach((k,j)=>{const v=f[j+6];line(item,k,v===128||j===3&&v===185?'—':(v>127?v-256:v)+' °C')});
+   line(item,'Ionisatie',fmt(f[11]/10)+' µA');line(item,'Ventilator',fmt(word(f,12))+' rpm');line(item,'Waterdruk',f[14]===255?'—':fmt(f[14]/10)+' bar');line(item,'Vermogen',f[15]+' %');
+  }
+ }
+}
+let busy=false,last='';
+async function read(){
+ if(!box.open||document.hidden||busy)return;
+ busy=true;
+ try{const r=await fetch('/calenta-service',{cache:'no-store',signal:AbortSignal.timeout(6000)});if(!r.ok)throw Error();const p=await r.json();const key=JSON.stringify([p.data,p.error,p.age>1050]);if(key!==last){render(p);last=key}else if(p.data&&!p.error&&p.age<=1050&&content.firstChild)content.firstChild.textContent='PCU-03 P5 · '+Math.floor(p.age/60)+' min geleden uitgelezen'}
+ catch{content.textContent='Geen verbinding met de gateway';last=''}finally{busy=false}
+}
+box.ontoggle=read;setInterval(read,30000);
+})();
+
+</script>
