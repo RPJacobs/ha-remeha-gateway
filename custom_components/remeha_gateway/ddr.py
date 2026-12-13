@@ -39,7 +39,7 @@ async def discover(hass,topic):
             if not d.get("full") or not 0<=d["age"]<15:return
             valid_frame(bytes.fromhex(d["frame"]))
             profile=identify(d)
-            result.set_result(dict(topic=topic,profile=profile,device_id=d["device_id"],salt=d["salt"]))
+            result.set_result(dict(topic=topic,profile=profile,device_id=d["device_id"],salt=d["salt"],gateway_id=d.get("gateway_id")))
         except (KeyError,AttributeError,TypeError,ProtocolError,ValueError):return
     unsub=await mqtt.async_subscribe(hass,"tele/"+topic+"/snapshot",receive,qos=0)
     try:

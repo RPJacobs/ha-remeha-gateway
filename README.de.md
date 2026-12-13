@@ -14,7 +14,30 @@ Lokale Überwachung und Bedienung von Remeha-Heizgeräten über MQTT. Der ESP32 
 
 ## ESP32 einrichten
 
-Erforderlich sind Tasmota mit Berry, Dateisystem und MQTT. Referenzversion ist Tasmota 16.0.0.8. Die App erwartet eine geeignete galvanisch getrennte DDR-Schnittstelle an RX GPIO16 und TX GPIO17 mit 9600 8N1. ESP32-Pins niemals direkt an einen Kesselbus anschließen. Die Schnittstelle durch einen Fachbetrieb installieren lassen.
+Verwende einen ESP32-WROOM-32 mit Tasmota, Berry, Dateisystem und MQTT. Die Referenzversion ist Tasmota 16.0.0.8.
+
+### Kabel am ESP32 anlöten
+
+![Anschlussplan für ESP32 und isolierten Adapter](docs/uart.svg)
+
+Der Plan zeigt die **3,3-V-Logikseite eines galvanisch getrennten DDR-Adapters**. Die Steckerform gibt keine Auskunft über Pinbelegung, Aderfarben oder Spannung. Kesselanschluss, RS-232 und 5-V-Logik niemals direkt mit ESP32-GPIOs verbinden.
+
+| Adapter auf der ESP-Seite | ESP32-Lötpad | Richtung |
+|---|---|---|
+| TX / OUT | RX2 · GPIO16 | Zum ESP32 |
+| RX / IN | TX2 · GPIO17 | Vom ESP32 |
+| GND der Logikseite | GND | Gemeinsame Masse auf der ESP-Seite |
+| Weitere Ader | Einzeln isolieren | Versorgung über USB |
+
+1. USB und Adapter trennen und das Kabel beidseitig abziehen. Jede Ader mit einem Durchgangsprüfer zuordnen und beide Enden beschriften. Prüfen, ob der Adapter 3,3-V-UART liefert und GPIO16 und GPIO17 frei sind.
+2. Schrumpfschlauch aufschieben. Etwa 3 mm abisolieren, Litzen verdrillen und leicht verzinnen. Mit feiner Spitze, Flussmittel und guter Belüftung arbeiten.
+3. USB zum Körper ausrichten und die Aufdrucke prüfen. Zuerst GND, dann Adapter-TX an RX2 und Adapter-RX an TX2 löten. Pad und Ader gleichzeitig erwärmen, wenig Lot zuführen und bis zum Erstarren ruhig halten.
+4. Verbindungen auf Durchgang und benachbarte Pads auf Lötbrücken prüfen. Freie Adern isolieren und eine Zugentlastung am Kabelmantel anbringen. Bei USB-Versorgung VIN und 3V3 frei lassen. Die galvanische Trennung nicht überbrücken.
+5. Die [Berry-Software](tasmota/autoexec.be) verwendet GPIO16 als RX und GPIO17 als TX bei 9600 8N1. Nach dem Start Gerätetyp und Messwerte vor der Bedienung prüfen.
+
+[Espressif · ESP32](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html) · [GPIO](https://docs.espressif.com/projects/esp-faq/en/latest/hardware-related/hardware-design.html) · [Berry UART](https://tasmota.github.io/docs/Berry/)
+
+### Gateway laden
 
 1. Konfiguration sichern und andere serielle Clients stoppen. MQTT-Broker und Tasmota-Zugriff absichern. Für die lokale Bedienung gibt es keine separate PIN.
 2. Tasmota und Home Assistant mit demselben MQTT-Broker verbinden. Ein eindeutiges **Topic** wie `heizung_keller` festlegen. Buchstaben, Ziffern, Unterstriche und Bindestriche sind möglich.
@@ -42,3 +65,7 @@ Bei mehreren Gateways die passende `entry_id` unter `strategy` ergänzen. Option
 Die Calenta 40L unterstützt P1–P8. Andere Modelle haben eigene Benutzerparameter. Warmwasser ist je nach Unterstützung auf 60–65 °C begrenzt. Installateurwerte sind schreibgeschützt. Unbestätigte Änderungen zuerst am Gerät prüfen.
 
 `remeha_gateway` überschreibt die bisherige ESP-Link-Integration nicht. Es gibt keine automatische Migration. Vorher sichern, die alte serielle Verbindung beenden und Verweise in Dashboards und Automatisierungen prüfen. Einige Anzeigen im Dashboard und auf dem ESP32 sind weiterhin auf Niederländisch.
+
+## MQTT-Erkennung und mehrere Heizgeräte
+
+Für jedes Gerät einen ESP32 mit eigenem Tasmota-Topic am selben Broker verwenden. Nach der Identifikation meldet sich jedes Gateway einmal pro Minute unter `tele/<topic>/remeha_gateway`. Unter **Einstellungen → Geräte & Dienste → Entdeckt** einzeln bestätigen. Die manuelle Einrichtung bleibt verfügbar. Topic beibehalten, pro ESP32 einen eigenen öffentlichen Schlüssel und pro Dashboard eine eigene Eintrags-ID verwenden. Ein gemeinsamer Gaszähler zeigt keinen Einzelverbrauch je Gerät.

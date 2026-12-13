@@ -745,7 +745,7 @@ class Calenta
     var age = self.age(self.last_ok)
     var pa = self.age(self.last_params)
     var live = !self.halted && !self.uncertain && age != nil && age >= 0 && age < 15 && self.fault == nil
-    return {"model":self.model,"family":self.family,"id":self.device,"status_reads":self.reads,"interval_ms":self.interval,"changed_messages":self.packets,"journal":self.journal.last,"blocked":self.journal.locked && self.active==nil,
+    return {"gateway_id":self.gateway_id,"model":self.model,"family":self.family,"id":self.device,"status_reads":self.reads,"interval_ms":self.interval,"changed_messages":self.packets,"journal":self.journal.last,"blocked":self.journal.locked && self.active==nil,
       "block_reason":self.active==nil ? self.journal.reason : nil,
       "session":self.session,"waiting":size(self.queue),"active":self.active,"read_only":!self.readyFlag(),"rw":self.home_unit ? "P1-P8" : self.model,"uncertain":self.uncertain,"halted":self.halted,"service_unconfirmed":self.service || (self.halted && self.uncertain),"phase":self.stage,"online":live,"age_s":age,"parameters_age_s":pa,
       "backup_error":self.backup_error,"backup_ok":self.saved!=nil && self.backup_error==nil,
@@ -755,7 +755,19 @@ class Calenta
   end
   var known, permits, device, model, family, home_unit
   var scan_due, scan_timeout, scan_rx, scan_topic, scan_err
+  var gateway_id, announce_due
+  def announce()
+    if !self.known || self.halted || self.last_ok==nil || self.age(self.last_ok)>10 || !mqtt.connected() return end
+    if self.announce_due!=nil && !tasmota.time_reached(self.announce_due) return end
+    if self.gateway_id==nil return end
+    var msg={"schema":1,"topic":self.scan_topic,"gateway_id":self.gateway_id,"profile":str(bytes(self.device)[0])+"-"+str(bytes(self.device)[7])}
+    mqtt.publish("tele/"+self.scan_topic+"/remeha_gateway",json.dump(msg),false)
+    self.announce_due=tasmota.millis(60000)
+  end
   def scan_start()
+    import string
+    var mac=tasmota.wifi().find("mac","")
+    if size(mac)==17 self.gateway_id=string.toupper(string.replace(mac,":","")) end
     self.home_unit=false
     self.known=false
     self.scan_due=tasmota.millis(2500)
@@ -898,6 +910,7 @@ class Calenta
     end
   end
   def every_second()
+    self.announce()
     if self.force_sync || self.pulse==nil || tasmota.time_reached(self.pulse) || !mqtt.connected()
       self.publish_changes()
     end
@@ -944,6 +957,7 @@ class Calenta
     if changed || full packet["frame"]=self.status_hex end
     if full
       packet["full"]=true
+      packet["gateway_id"]=self.gateway_id
       packet["rw"]=self.home_unit ? "P1-P8" : self.model
       packet["salt"]="DDR1"
       packet["ephemeral"]=self.ephemeral
@@ -1070,4 +1084,4 @@ class Calenta
 end
 var gateway=Calenta("/ca-tx-")
 gateway.start()
-print("Remeha Gateway 1.2.1 started")
+print("Remeha Gateway 1.3.0 started")

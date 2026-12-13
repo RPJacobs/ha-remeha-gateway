@@ -14,6 +14,10 @@
         "data": {
           "enable_parameter_writes": "Gebruikersinstellingen aanpassen"
         }
+      },
+      "confirm": {
+        "title": "Remeha Gateway",
+        "description": "Wil je {model} via MQTT-topic {topic} toevoegen?"
       }
     },
     "error": {
@@ -21,8 +25,10 @@
       "bad_topic": "Gebruik alleen letters, cijfers, _ en -."
     },
     "abort": {
-      "already_configured": "Dit topic is al gekoppeld."
-    }
+      "already_configured": "Dit topic is al gekoppeld.",
+      "invalid_discovery": "De gateway-identiteit is ongeldig of gewijzigd."
+    },
+    "flow_title": "{name}"
   },
   "options": {
     "step": {

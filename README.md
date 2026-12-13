@@ -14,7 +14,30 @@ Local monitoring and user controls for Remeha boilers over MQTT. The ESP32 reads
 
 ## 1. Prepare the ESP32
 
-Use an ESP32 with Tasmota, Berry, filesystem support and MQTT. The reference build runs Tasmota 16.0.0.8. The app expects an appropriate isolated DDR serial interface on RX GPIO16 and TX GPIO17 at 9600 8N1. Verify compatibility before connecting equipment. Do not connect ESP32 pins directly to a boiler bus. Have the interface installed by a qualified professional.
+Use an ESP32-WROOM-32 with Tasmota, Berry, filesystem support and MQTT. The reference build uses Tasmota 16.0.0.8.
+
+### Solder the ESP32 cable
+
+![ESP32 UART wiring with isolated adapter](docs/uart.svg)
+
+The diagram shows the **3.3 V logic side of an isolated DDR adapter**. It is a signal diagram. Connector orientation, wire colours and the voltage on a modular service plug cannot be determined from the plug shape. Do not connect a bare boiler port, RS-232 or 5 V logic directly to ESP32 GPIOs.
+
+| Adapter, ESP side | ESP32 pad | Direction |
+|---|---|---|
+| TX / OUT | RX2 · GPIO16 | Into ESP32 |
+| RX / IN | TX2 · GPIO17 | From ESP32 |
+| GND (logic side) | GND | Common reference on the ESP side |
+| Additional wire | Leave insulated | USB supplies the ESP32 |
+
+1. Disconnect USB, adapter and cable at both ends. Use a multimeter in continuity mode on the loose cable. Label both ends of each core. Check that the adapter provides 3.3 V UART logic and that GPIO16 and GPIO17 are free on your board.
+2. Slide heat shrink over each lead. Strip about 3 mm, twist and lightly tin the strands. Use a fine tip, flux and a ventilated workspace.
+3. Locate the silkscreen labels with USB facing you. Solder GND first, then adapter TX to RX2 and adapter RX to TX2. Heat the pad and lead together, apply a little solder and hold still while it cools. Keep unused conductors individually insulated.
+4. Check each joint for continuity and adjacent pads for bridges before applying power. Secure the cable jacket for strain relief. Use USB as the only ESP32 supply. Leave VIN and 3V3 disconnected in this circuit. Never bridge the isolation barrier.
+5. The [Berry source](tasmota/autoexec.be) selects GPIO16 for RX and GPIO17 for TX at 9600 8N1. Confirm the detected model and fresh readings before enabling controls.
+
+[Espressif · ESP32](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html) · [GPIO](https://docs.espressif.com/projects/esp-faq/en/latest/hardware-related/hardware-design.html) · [Berry UART](https://tasmota.github.io/docs/Berry/)
+
+### Load the gateway
 
 1. Back up Tasmota and your existing gateway. Stop any other serial client. Use a protected network, authenticated broker and restricted access to the Tasmota interface. The local controls have no separate PIN.
 2. Connect Tasmota to the same MQTT broker as Home Assistant. Set a unique **Topic**, for example `boiler_main`. Use letters, digits, underscores or hyphens.
@@ -48,3 +71,7 @@ This repository uses `remeha_gateway`. It does not overwrite or migrate the prev
 ## Build and verification
 
 Run `python3 tests/test_metrics.py` and `python3 tools/package.py` with Python 3.11+. The `dist/` directory contains the HACS archive, ESP32 application, complete package and checksums. Verify downloads with `sha256sum -c SHA256SUMS.txt` in a directory containing all three packages.
+
+## MQTT discovery and multiple boilers
+
+Give each ESP32 a different Tasmota Topic on the same broker. Use one ESP32 per boiler. After identification, each gateway announces itself on `tele/<topic>/remeha_gateway` once a minute. In **Settings → Devices & services → Discovered**, confirm each gateway separately. The manual topic wizard is still available. Keep each topic stable and use a separate pairing key for each ESP32. Use a separate dashboard entry ID and avoid assigning the same household gas meter to multiple boilers when comparing consumption.

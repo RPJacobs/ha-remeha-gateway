@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="480" viewBox="0 0 1040 480" role="img" aria-labelledby="title desc">
+<title id="title">Remeha Gateway · ESP32-WROOM-32 · UART</title>
+<desc id="desc">Isolated adapter, ESP side only. TX to GPIO16, RX to GPIO17, local ground to ground. ESP32 powered by USB only. No connection to VIN.</desc>
+<rect width="1040" height="480" rx="22" fill="#101d2a"/>
+<g font-family="DejaVu Sans,Arial,sans-serif" fill="#f3f8fc">
+<text x="40" y="52" font-size="26" font-weight="700">ESP32-WROOM-32</text>
+<text x="998" y="52" text-anchor="end" font-size="21" fill="#c2d7e5">3.3 V UART  ·  9600 8N1</text>
+<rect x="40" y="89" width="300" height="302" rx="16" stroke="#487688" stroke-width="2" fill="#123642"/>
+<rect x="700" y="89" width="300" height="302" rx="16" stroke="#487688" stroke-width="2" fill="#172f44"/>
+<text x="64" y="133" font-size="22" font-weight="bold">ESP32 · UART2</text>
+<text x="725" y="133" font-size="22" font-weight="bold">DDR · UART 3.3 V</text>
+<path d="M64 151H315M725 151H976" stroke="#54717f"/>
+<g font-family="DejaVu Sans Mono,monospace" font-size="22">
+<text x="64" y="202">GPIO16 / RX2</text><text x="726" y="202">TX / OUT</text>
+<text x="64" y="275">GPIO17 / TX2</text><text x="726" y="275">RX / IN</text>
+<text x="64" y="348">GND</text><text x="726" y="348">GND</text>
+</g>
+<g fill="none" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<path stroke="#ff976f" d="M700 194H340M376 181L354 194L376 207"/>
+<path stroke="#7accff" d="M340 267H700M664 254L686 267L664 280"/>
+<path stroke="#7de4bd" d="M340 340H700"/>
+</g>
+<g fill="#101d2a" stroke-width="5">
+<g stroke="#ff976f"><circle cx="340" cy="194" r="8"/><circle cx="700" cy="194" r="8"/></g>
+<g stroke="#7accff"><circle cx="340" cy="267" r="8"/><circle cx="700" cy="267" r="8"/></g>
+<g stroke="#7de4bd"><circle cx="340" cy="340" r="8"/><circle cx="700" cy="340" r="8"/></g>
+</g>
+<g text-anchor="middle" font-size="18" font-weight="bold">
+<text x="520" y="183" fill="#ffb394">RX ← TX</text>
+<text x="520" y="256" fill="#9cd8ff">TX → RX</text>
+<text x="520" y="329" fill="#95f0cd">GND</text>
+</g>
+<path d="M174 391v18h32v-18" fill="#adc7d8"/>
+<text x="190" y="446" font-size="19" text-anchor="middle">USB · 5 V</text>
+<text x="520" y="446" fill="#ffce88" font-size="19" text-anchor="middle">VIN / 3V3 · NC</text>
+<text x="850" y="446" fill="#bfd7e2" font-size="19" text-anchor="middle">ESP32 ↔ UART</text>
+</g></svg>

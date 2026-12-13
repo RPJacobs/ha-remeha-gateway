@@ -14,6 +14,10 @@
         "data": {
           "enable_parameter_writes": "Benutzerwerte bearbeiten"
         }
+      },
+      "confirm": {
+        "title": "Remeha Gateway",
+        "description": "{model} über das MQTT-Topic {topic} hinzufügen?"
       }
     },
     "error": {
@@ -21,8 +25,10 @@
       "bad_topic": "Nur Buchstaben, Ziffern, _ und - verwenden."
     },
     "abort": {
-      "already_configured": "Dieses Topic ist bereits eingerichtet."
-    }
+      "already_configured": "Dieses Topic ist bereits eingerichtet.",
+      "invalid_discovery": "Ungültige oder geänderte Gateway-Kennung."
+    },
+    "flow_title": "{name}"
   },
   "options": {
     "step": {

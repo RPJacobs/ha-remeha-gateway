@@ -14,6 +14,10 @@
         "data": {
           "enable_parameter_writes": "Edit user settings"
         }
+      },
+      "confirm": {
+        "title": "Remeha Gateway",
+        "description": "Set up {model} on MQTT topic {topic}?"
       }
     },
     "error": {
@@ -21,8 +25,10 @@
       "bad_topic": "Use only letters, numbers, _ and -."
     },
     "abort": {
-      "already_configured": "This topic is already configured."
-    }
+      "already_configured": "This topic is already configured.",
+      "invalid_discovery": "Invalid or changed gateway identity."
+    },
+    "flow_title": "{name}"
   },
   "options": {
     "step": {

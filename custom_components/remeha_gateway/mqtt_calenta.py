@@ -83,6 +83,7 @@ class Gateway:
             if not isinstance(p,dict) or not 0 <= p["age"] < 15:
                 return
             if p.get("full"):
+                if self.cfg.get("gateway_id") and p.get("gateway_id")!=self.cfg["gateway_id"]:return
                 if p.get("salt") != self.cfg["salt"]:
                     return
                 d = p

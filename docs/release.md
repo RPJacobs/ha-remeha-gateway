@@ -1,6 +1,14 @@
+## 1.3.0 · MQTT discovery
+
+**English** · Automatic discovery for multiple ESP32 gateways. Set a unique Tasmota Topic per boiler and confirm each discovery in Home Assistant. Update both packages. [Wiring and soldering guide](https://github.com/RPJacobs/ha-remeha-gateway#solder-the-esp32-cable).
+
+**Nederlands** · Automatische herkenning van meerdere gateways. Geef elke ESP32 een eigen topic en bevestig het apparaat in Home Assistant. Werk beide pakketten bij. [Soldeerhandleiding](https://github.com/RPJacobs/ha-remeha-gateway/blob/main/README.nl.md).
+
+**Deutsch** · Automatische Erkennung mehrerer Gateways. Pro Gerät ein eigenes MQTT-Topic verwenden und die Erkennung in Home Assistant bestätigen. Beide Pakete aktualisieren. [Lötanleitung](https://github.com/RPJacobs/ha-remeha-gateway/blob/main/README.de.md).
+
 ## English
 
-First public Remeha Gateway release for ESP32 Tasmota and Home Assistant. Includes MQTT monitoring, automatic DDR profile selection, model-specific user controls and heating analysis. The reference device is a Calenta 40L PCU-03 P5. Other mapped profiles are simulation-tested only.
+Remeha Gateway for ESP32 Tasmota and Home Assistant. Includes MQTT monitoring, automatic DDR profile selection, model-specific user controls and heating analysis. The reference device is a Calenta 40L PCU-03 P5. Other mapped profiles are simulation-tested only.
 
 [Install with HACS](https://my.home-assistant.io/redirect/hacs_repository/?owner=RPJacobs&repository=ha-remeha-gateway&category=integration) · [Add integration after restart](https://my.home-assistant.io/redirect/config_flow_start/?domain=remeha_gateway) · [English guide](https://github.com/RPJacobs/ha-remeha-gateway#readme)
 
