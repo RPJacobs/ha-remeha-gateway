@@ -12,6 +12,8 @@ Local monitoring and user controls for Remeha boilers over MQTT. The ESP32 reads
 
 **Start with compatibility.** The reference system is a Calenta 40L with PCU-03 P5. [25 DDR profiles](docs/profiles.md) are mapped. Other types were tested with simulated data only. This is an independent community project. It does not support Avanta, MCBA or every Remeha bus.
 
+[Developer wiki · DDR protocol and MQTT API](https://github.com/RPJacobs/ha-remeha-gateway/wiki)
+
 ## 1. Prepare the ESP32
 Other ESP32 boards can work if their Tasmota build supports Berry, MQTT, the filesystem, the required cryptography and a free UART. The example uses an ESP32-WROOM-32 with Tasmota 16.0.0.8. Check pin availability and supply requirements. ESP8266 cannot run this Berry app. [Tasmota Berry](https://tasmota.github.io/docs/Berry-Introduction/)
 
@@ -20,6 +22,8 @@ Other ESP32 boards can work if their Tasmota build supports Berry, MQTT, the fil
 **One cable supplies power and carries data.** In this Calenta 40L (PCU-03 P5) build, all four wires run directly from the service plug to the ESP32. The boiler powers VIN and GND. RX2 and TX2 carry UART data at 9600 8N1. There is no separate adapter or USB supply in this build.
 
 ![Calenta 40L ↔ ESP32](docs/uart.svg)
+
+**Likely RJ10 (4P4C)** for this build, as [reported by Remeha users](https://community.home-assistant.io/t/remeha-hot-water-boiler-heater-service-interface-support-realtime-statistics/69597). Verify four positions and four contacts on a plug about 7.6 mm wide. A six-position RJ11-style plug is about 9.65 mm wide and can also have four wires. The photographed plug has not been measured.
 
 The [Calenta 40L manual, §6.5.7, p. 45](https://documentation.remeha.nl/wp-content/uploads/sites/68/2025/12/Installatie-en-servicehandleiding-Calenta-40L-NL-V10.pdf#page=45) calls this a telephone connector for the Recom interface. It gives no RJ11 designation, electrical ratings or contact numbering. **Latch facing you, cable down**, read left to right. A–D are photo positions only.
 

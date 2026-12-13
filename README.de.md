@@ -12,6 +12,8 @@ Lokale Überwachung und Bedienung von Remeha-Heizgeräten über MQTT. Der ESP32 
 
 **Kompatibilität prüfen.** Referenzgerät ist eine Calenta 40L mit PCU-03 P5. [25 DDR-Profile](docs/profiles.md) sind hinterlegt. Weitere Geräte wurden nur mit simulierten Daten getestet. Dieses unabhängige Projekt unterstützt weder Avanta noch MCBA.
 
+[Entwickler-Wiki · DDR-Protokoll und MQTT-API](https://github.com/RPJacobs/ha-remeha-gateway/wiki)
+
 ## ESP32 einrichten
 Andere ESP32-Boards sind mit einer Tasmota-Version mit Berry, MQTT, Dateisystem, benötigter Kryptografie und freier UART möglich. Das Beispiel nutzt einen ESP32-WROOM-32 mit Tasmota 16.0.0.8. Pinbelegung und Versorgung prüfen. Diese Berry-App läuft nicht auf dem ESP8266. [Tasmota Berry](https://tasmota.github.io/docs/Berry-Introduction/)
 
@@ -20,6 +22,8 @@ Andere ESP32-Boards sind mit einer Tasmota-Version mit Berry, MQTT, Dateisystem,
 **Ein Kabel für Strom und Daten.** Bei dieser Calenta 40L (PCU-03 P5) führen alle vier Adern direkt vom Servicestecker zum ESP32. Der Kessel versorgt das Board über VIN und GND. RX2 und TX2 übertragen UART-Daten mit 9600 8N1. Dieser Aufbau kommt ohne Zwischenadapter und USB-Versorgung aus.
 
 ![Calenta 40L ↔ ESP32](docs/uart.svg)
+
+**Vermutlich RJ10 (4P4C)** in diesem Aufbau, wie [Remeha-Nutzer berichten](https://community.home-assistant.io/t/remeha-hot-water-boiler-heater-service-interface-support-realtime-statistics/69597). Vier Positionen, vier Kontakte und etwa 7,6 mm Steckerbreite prüfen. Ein sechspoliger RJ11-Stecker ist etwa 9,65 mm breit und kann ebenfalls vier Adern haben. Der abgebildete Stecker wurde nicht vermessen.
 
 Die [Calenta-40L-Anleitung, §6.5.7, S. 45](https://documentation.remeha.nl/wp-content/uploads/sites/68/2025/12/Installatie-en-servicehandleiding-Calenta-40L-NL-V10.pdf#page=45) nennt eine Telefonbuchse für die Recom-Schnittstelle. RJ11, elektrische Daten und Pinbelegung sind dort nicht angegeben. **Rastnase zum Betrachter, Kabel nach unten**. A–D bezeichnen die Positionen im Foto von links nach rechts.
 

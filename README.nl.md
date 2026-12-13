@@ -12,6 +12,8 @@ Lees je Remeha-ketel lokaal uit en bedien de gebruikersinstellingen via MQTT. De
 
 **Controleer de compatibiliteit.** De referentieketel is een Calenta 40L met PCU-03 P5. Er zijn [25 DDR-profielen](docs/profiles.md). De andere typen zijn alleen met simulaties getest. Dit onafhankelijke project ondersteunt geen Avanta of MCBA.
 
+[Ontwikkelaarswiki · DDR-protocol en MQTT-API](https://github.com/RPJacobs/ha-remeha-gateway/wiki)
+
 ## ESP32 installeren
 Ook andere ESP32-borden zijn bruikbaar met een Tasmota-build met Berry, MQTT, bestandssysteem, de vereiste cryptografie en een vrije UART. Het voorbeeld gebruikt een ESP32-WROOM-32 met Tasmota 16.0.0.8. Controleer de beschikbare pinnen en voeding. Deze Berry-app werkt niet op de ESP8266. [Tasmota Berry](https://tasmota.github.io/docs/Berry-Introduction/)
 
@@ -20,6 +22,8 @@ Ook andere ESP32-borden zijn bruikbaar met een Tasmota-build met Berry, MQTT, be
 **Eén kabel voor voeding en data.** Bij deze Calenta 40L (PCU-03 P5) lopen alle vier de aders rechtstreeks van de servicestekker naar de ESP32. De ketel voedt de ESP32 via VIN en GND. RX2 en TX2 verzorgen de seriële verbinding op 9600 8N1. Deze opstelling werkt zonder tussenadapter of USB-voeding.
 
 ![Calenta 40L ↔ ESP32](docs/uart.svg)
+
+**Waarschijnlijk RJ10 (4P4C)** voor deze opstelling, zoals [Remeha-gebruikers melden](https://community.home-assistant.io/t/remeha-hot-water-boiler-heater-service-interface-support-realtime-statistics/69597). Controleer vier posities, vier contacten en een stekkerbreedte van circa 7,6 mm. Een RJ11-stekker met zes posities is circa 9,65 mm breed en kan ook vier aders hebben. De gefotografeerde stekker is niet opgemeten.
 
 De [Calenta 40L-handleiding, §6.5.7, p. 45](https://documentation.remeha.nl/wp-content/uploads/sites/68/2025/12/Installatie-en-servicehandleiding-Calenta-40L-NL-V10.pdf#page=45) noemt dit de telefoonconnector voor de Recom-interface. Remeha vermeldt daar geen RJ11-aanduiding, elektrische specificaties of pinnummering. Houd het **borglipje naar je toe en de kabel omlaag**. Lees van links naar rechts. A–D zijn posities op de foto.
 
